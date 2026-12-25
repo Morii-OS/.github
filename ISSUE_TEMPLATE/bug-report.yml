@@ -1,0 +1,125 @@
+name: Bug report
+description: Something does not do what it should
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mori OS is not released, so a bug here is usually a bug in a build you made
+        yourself or in a package CI produced. That is fine — those are the bugs worth
+        finding right now.
+
+        **Do not use this form for anything that can break a system, read another
+        user's data, or bypass the lock screen.** Use the private route in
+        [SECURITY.md](https://github.com/Morii-OS/.github/blob/main/SECURITY.md).
+
+        If the failure is about building or packaging rather than behaviour, choose the
+        **Build or packaging problem** form instead — it asks better questions.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Quote the error text as it appeared. A paraphrase usually has to be asked for.
+      placeholder: |
+        The file manager shows no icons on the desktop.
+
+        journalctl -e shows:
+        ```
+        cutefish-filemanager[2214]: Failed to open display
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Say what should have been visible or different.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: |
+        From a fresh login if you can. Anything that rules out your own configuration
+        is worth stating — a new user account, a different machine, another compositor.
+      value: |
+        1. 
+        2. 
+        3. 
+      placeholder: |
+        1. Log in to the Mori session
+        2. Look at the desktop
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which part
+      description: Pick the closest. If it is none of them, leave it and say more below.
+      multiple: true
+      options:
+        - mori-compositor (shell, windows, lock, login)
+        - mori-core (session, services, privacy)
+        - mori-toolkit / mori-framework (libraries)
+        - mori-settings
+        - mori-files
+        - mori-terminal
+        - mori-preview / mori-video-player
+        - mori-qt-plugins
+        - mori-xdg-desktop-portal
+        - mori-display-manager
+        - mori-installer
+        - mori-boot-theme (boot splash, GRUB)
+        - mori-icon-theme / mori-wallpapers
+        - mori-packaging (Debian packages, ISO)
+        - mori-os (documentation)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: |
+        Output of `cat /etc/os-release` for the PRETTY_NAME line, and the package version
+        from `dpkg -l | grep -E 'mori|cutefish'`. If you built from source, give the commit
+        from `git -C <repo> log -1 --oneline`.
+      placeholder: "mori-toolkit 1.0-1, commit a1b2c3d"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: |
+        Graphics hardware and driver matter more than anything else on this list, because
+        the toolkit renders through EGL and DMA-BUFs.
+      value: |
+        - Machine or VM: 
+        - CPU architecture: 
+        - GPU and driver: 
+        - Debian release: 
+        - Wayland or X11 session: 
+        - Display server: 
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        `journalctl -b --no-pager`, and anything the component printed. Long logs are fine —
+        paste them or attach a file rather than summarising.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the organisation's issues and did not find this
+          required: true
+        - label: This is not a security problem, so it is safe to make public
+          required: true
+        - label: It reproduces without my own dotfiles, extensions or themes
+          required: false

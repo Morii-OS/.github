@@ -1,0 +1,16 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/Morii-OS/.github/blob/main/SECURITY.md
+    about: >-
+      Report privately through a GitHub security advisory. Do not open an issue for anything
+      that can break a system, read another user's data, or bypass the lock screen.
+  - name: How to build Mori OS
+    url: https://github.com/Morii-OS/mori-os/blob/main/DEVELOPMENT_SETUP.md
+    about: Setup, dependencies and the order components build in.
+  - name: Where a change belongs
+    url: https://github.com/Morii-OS/mori-os/blob/main/REPOSITORY_MAP.md
+    about: Which repository owns which part of the system.
+  - name: What the project is for
+    url: https://github.com/Morii-OS/mori-os/blob/main/PROJECT_VISION.md
+    about: Direction, non-goals, and what Mori is not trying to become.

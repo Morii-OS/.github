@@ -1,0 +1,101 @@
+name: Enhancement
+description: A capability the desktop should have
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read the [contributing guide](https://github.com/Morii-OS/.github/blob/main/CONTRIBUTING.md)
+        before filing. Its central rule applies here: **Mori does not accept a new setting as a
+        way of avoiding a design decision.** A proposal that amounts to "add a toggle" will be
+        asked why a better default is not the answer.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The situation you cannot handle
+      description: |
+        Start from what you are trying to do and cannot, not from the feature you have in
+        mind. Half of good enhancements are a different answer to this than the one proposed.
+      placeholder: |
+        I work across three time zones and want the clock to show a second city without
+        changing my system time zone.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today
+      description: What is the workaround, and where does it fall down?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: |
+        Describe the behaviour, and where it lives in the desktop. If it changes how something
+        existing looks or works, say which and how — an addition that quietly complicates a
+        screen everyone uses needs weighing against the gain.
+    validations:
+      required: true
+  - type: textarea
+    id: rejected
+    attributes:
+      label: Alternatives you considered
+      description: |
+        Including "nothing" — a real cost of any feature is that it is one more thing a person
+        has to learn or live with.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which part
+      options:
+        - mori-compositor (shell, windows, lock, login)
+        - mori-core (session, services, privacy)
+        - mori-settings
+        - mori-files
+        - mori-terminal
+        - mori-text-editor
+        - mori-preview
+        - mori-video-player
+        - mori-clock / mori-calendar
+        - mori-calculator
+        - mori-disk-utility / mori-system-monitor
+        - mori-installer
+        - mori-display-manager
+        - mori-xdg-desktop-portal
+        - mori-computer-use
+        - mori-icon-theme / mori-wallpapers
+        - mori-boot-theme
+        - Packaging or ISO
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Are you going to build it?
+      options:
+        - Yes, and I will send a pull request
+        - Yes, but I need help first — I will ask where
+        - No, this is a request
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: |
+        Mockups are welcome. If you include artwork you made or found elsewhere, say where it
+        came from and under what terms — third-party material cannot enter the tree without
+        that.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the organisation's issues and did not find this already asked
+          required: true
+        - label: This is a capability, not a setting added to avoid choosing a default
+          required: false

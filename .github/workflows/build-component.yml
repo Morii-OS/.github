@@ -1,0 +1,157 @@
+name: Build component
+
+# The Mori component build. Every repository in this organisation delegates its
+# CI here instead of carrying a copy, so a fix to how Mori builds lands once and
+# reaches all of them.
+#
+# Nothing in this workflow reaches an upstream organisation: the scripts come
+# from Morii-OS/.github, the dependency repositories are cloned from Morii-OS,
+# and the built packages come from Morii-OS/mori-packaging.
+#
+# Derived in structure from the Cutefish OS organisation's reusable build
+# <https://github.com/cutefishos/.github/blob/main/.github/workflows/build.yml>,
+# GPL-3.0-or-later.
+
+on:
+  workflow_call:
+    inputs:
+      dependencies:
+        description: Morii-OS repositories to build and install first, in build order
+        type: string
+        default: ''
+      packages:
+        description: Debian packages the project needs beyond the common set
+        type: string
+        default: ''
+      test-projects:
+        description: Directories of the project holding CMake test projects of their own
+        type: string
+        default: ''
+      released:
+        description: Packages of mori-packaging built from upstream release tarballs, to build and install first
+        type: string
+        default: ''
+      os-releases:
+        description: Debian releases to build on, as a JSON array
+        type: string
+        default: '["trixie"]'
+      timeout-minutes:
+        description: Upper bound for one build, so a hung fetch fails rather than occupies a runner
+        type: number
+        default: 90
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-component-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: ${{ matrix.os-release }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os-release: ${{ fromJSON(inputs.os-releases) }}
+
+    container:
+      image: debian:${{ matrix.os-release }}
+      # Each test runs in user namespaces of its own, which the runner keeps from
+      # unprivileged containers.
+      options: --privileged
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out the Mori CI scripts
+        uses: actions/checkout@v4
+        with:
+          repository: Morii-OS/.github
+          path: .mori-ci
+
+      - name: Install packages
+        env:
+          EXTRA_PACKAGES: ${{ inputs.packages }}
+        run: .mori-ci/ci/install-packages.sh $EXTRA_PACKAGES
+
+      - name: Build the released packages
+        if: inputs.released != ''
+        env:
+          RELEASED_PACKAGES: ${{ inputs.released }}
+        run: .mori-ci/ci/build-released.sh $RELEASED_PACKAGES
+
+      - name: Check out ${{ github.event.repository.name }}
+        uses: actions/checkout@v4
+        with:
+          path: src/${{ github.event.repository.name }}
+
+      - name: Check out the dependencies
+        env:
+          DEPENDENCIES: ${{ inputs.dependencies }}
+        run: |
+          for dependency in $DEPENDENCIES; do
+            git clone --quiet --depth 1 "https://github.com/Morii-OS/$dependency.git" "src/$dependency"
+          done
+
+      # Skia takes most of the toolkit build; its sources and objects are kept
+      # until the pinned revision or its build arguments change. A restored cache
+      # still leads to a real configure, build and test of the component - the
+      # cache is not treated as the build having happened.
+      - name: Restore Skia
+        id: skia
+        if: hashFiles('src/mori-toolkit/scripts/fetch-skia.sh') != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/mori-toolkit/third_party/skia
+            build/mori-toolkit/skia
+          key: skia-${{ matrix.os-release }}-${{ hashFiles('src/mori-toolkit/scripts/fetch-skia.sh', 'src/mori-toolkit/cmake/Skia.cmake') }}
+
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .ccache
+          key: ccache-${{ matrix.os-release }}-${{ github.run_id }}
+          restore-keys: ccache-${{ matrix.os-release }}-
+
+      - name: Build and test
+        env:
+          DEPENDENCIES: ${{ inputs.dependencies }}
+          TEST_PROJECTS: ${{ inputs.test-projects }}
+          CTEST_XML: build/${{ github.event.repository.name }}/CTestResults.xml
+        run: |
+          export CCACHE_DIR="$PWD/.ccache" CCACHE_MAXSIZE=2G
+          options=()
+          for test_project in $TEST_PROJECTS; do
+            options+=(--test-project "$test_project")
+          done
+          .mori-ci/ci/build.sh "${options[@]}" "${{ github.event.repository.name }}" $DEPENDENCIES
+
+      - name: Report what ran
+        # A job that built but tested nothing must say so. Skipped is never
+        # counted as passed, and a cache hit is not a build.
+        if: always()
+        run: .mori-ci/ci/report-tests.sh "${{ github.event.repository.name }}"
+
+      - name: Save Skia
+        if: >-
+          always() && steps.skia.outcome == 'success' && steps.skia.outputs.cache-hit != 'true' &&
+          hashFiles('build/mori-toolkit/skia/libskia.a') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            src/mori-toolkit/third_party/skia
+            build/mori-toolkit/skia
+          key: ${{ steps.skia.outputs.cache-primary-key }}
+
+      - name: Save the compiler cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .ccache
+          key: ccache-${{ matrix.os-release }}-${{ github.run_id }}

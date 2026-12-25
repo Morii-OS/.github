@@ -1,0 +1,87 @@
+name: Build or packaging problem
+description: A component, a Debian package, an APT repository entry or an ISO fails to build or install
+labels: ["bug", "packaging", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a failure in CI, paste the run URL — everything else is secondary.
+        A report that distinguishes "this build failed" from "this build succeeded and
+        the result does not work" saves a round trip.
+  - type: input
+    id: ci-run
+    attributes:
+      label: CI run
+      description: URL of the failing run, if there is one. Leave blank for a local build.
+      placeholder: https://github.com/Morii-OS/mori-packaging/actions/runs/00000000000
+  - type: textarea
+    id: command
+    attributes:
+      label: The exact command
+      description: |
+        Copy it as you typed it, including the branch. Not a description of it.
+      render: shell
+      placeholder: |
+        git clone -b mori/build-name-resolution https://github.com/Morii-OS/mori-packaging
+        cd mori-packaging && debian/build.sh cutefish-desktop
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What it printed
+      description: From the first line that is not normal, to the end. Truncate a long middle.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where it failed
+      options:
+        - Installing build dependencies
+        - Fetching a third-party source (Skia, PDFium, WebKit, Zig)
+        - CMake configure
+        - Compile
+        - Link
+        - Tests
+        - dpkg-buildpackage / debhelper
+        - Package contents (missing or wrong files)
+        - Installing the built package (dpkg/apt dependency problem)
+        - Running the installed package
+        - Live ISO build
+        - Repository publication step
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Build environment
+      value: |
+        - Debian release, or container image: 
+        - CPU architecture: 
+        - Kernel: 
+        - Locale and time zone: 
+        - ccache / cache state, if relevant: 
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Does the previous state build?
+      description: |
+        Useful because a migration can break a build in two directions — a Mori change,
+        or a Debian suite that moved under it. Say whether `main`, or an earlier commit,
+        builds in the same container.
+      placeholder: |
+        main builds; my branch fails at the install step, same container.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran the same command twice and it failed the same way
+          required: true
+        - label: I have not written any token or private credential into what I pasted above
+          required: true
