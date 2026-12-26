@@ -17,6 +17,12 @@ reusable workflow every Mori component builds through.
 | [ci/](ci/) | The scripts that workflow runs — a container step invokes a script by path, never an inlined command |
 | [NOTICE.md](NOTICE.md) | Where the content of this repository came from |
 
+## Status
+
+Live: the files here are what GitHub shows for every repository in the organisation, and
+[`ci/`](ci/) is what every Mori component build runs. There is nothing to install from this
+repository and no release is made from it.
+
 ## Editing rules
 
 **A change here changes CI for the whole organisation.** `build-component.yml` is what every
