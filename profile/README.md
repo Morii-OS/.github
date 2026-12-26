@@ -4,8 +4,8 @@
 
 <img src="https://raw.githubusercontent.com/Morii-OS/mori-boot-theme/main/artwork/svg/mori-bloom-lockup.svg" alt="The Mori OS wordmark beside the Mori Bloom symbol, four rounded petals in teal and sage on a cream ground" width="400">
 
-Mori OS is a personal Linux operating system: a desktop built on Debian, with a Wayland
-compositor and a Qt-free C++20 toolkit that draws itself. It is currently built from the
+Mori OS is an independent desktop operating system project built on Debian: a personal Linux
+desktop with a Wayland compositor and a Qt-free C++20 toolkit that draws itself. It is currently built from the
 work of the [Cutefish OS](https://github.com/cutefishos) project, to whom the underlying
 engineering belongs; Mori's contribution is the packaging, the identity, the direction.
 
@@ -15,13 +15,13 @@ repository, package and product is **Mori OS**.
 **What exists and what does not.** The source is migrated, and the Bloom mark above is Mori's
 own artwork: it lives in [mori-boot-theme](https://github.com/Morii-OS/mori-boot-theme), whose
 [identity specification](https://github.com/Morii-OS/mori-boot-theme/blob/main/docs/IDENTITY.md)
-fixes the symbol, the palette and every surface that carries them. Two things are not yet true.
-Twenty-two component repositories still point their default-branch CI at the upstream
-organisation's reusable workflow, `cutefishos/.github`, rather than at the one in this
-organisation; each has an open pull request to change that, and until those land a Mori CI run is
-upstream's recipe building Mori's sources. And Mori publishes no download: no APT repository, no
-signing key of Mori's own, no ISO, no website. `mori-computer-use` and `mori-webkit` sit outside
-the shared build recipe, and `mori-documentation` and `mori-screenshot` hold no code.
+fixes the symbol, the palette and every surface that carries them. What is not yet true is the
+part people usually ask about first: there is nothing to install.
+Every component repository now builds on its default branch with this
+organisation's recipe rather than the upstream organisation's; `mori-computer-use` and
+`mori-webkit` are the two that sit outside the shared recipe, because they are a Rust service and a
+WebKit fork. Mori publishes no download: no APT repository, no signing key of Mori's own, no ISO,
+no website. `mori-documentation` and `mori-screenshot` hold no code yet.
 
 ## Where the thinking lives
 
@@ -37,11 +37,16 @@ describe, in [mori-os](https://github.com/Morii-OS/mori-os):
 | [Translating](https://github.com/Morii-OS/mori-os/blob/main/docs/translating.md) | How the catalogues are kept |
 | [Contributing](https://github.com/Morii-OS/mori-os/blob/main/CONTRIBUTING.md) | How to send a change |
 
-Six more documents — `PROJECT_VISION.md`, `REPOSITORY_MAP.md`, `UPSTREAM_ATTRIBUTION.md`,
-`DEVELOPMENT_SETUP.md`, `MIGRATION_STATUS.md` and `ROADMAP.md` — are written and are waiting on
-[mori-os pull request #9](https://github.com/Morii-OS/mori-os/pull/9) to reach the default
-branch. They are named rather than linked because a link on this page that 404s is worse than a
-path that is not clickable yet.
+Six more documents sit beside them on the default branch of
+[mori-os](https://github.com/Morii-OS/mori-os):
+[project vision](https://github.com/Morii-OS/mori-os/blob/main/PROJECT_VISION.md),
+[repository map](https://github.com/Morii-OS/mori-os/blob/main/REPOSITORY_MAP.md),
+[upstream attribution](https://github.com/Morii-OS/mori-os/blob/main/UPSTREAM_ATTRIBUTION.md),
+[development setup](https://github.com/Morii-OS/mori-os/blob/main/DEVELOPMENT_SETUP.md),
+[migration status](https://github.com/Morii-OS/mori-os/blob/main/MIGRATION_STATUS.md) and
+[roadmap](https://github.com/Morii-OS/mori-os/blob/main/ROADMAP.md), plus the
+[Phase 4 blueprint](https://github.com/Morii-OS/mori-os/blob/main/docs/PHASE4-BLUEPRINT.md) and
+the [licence inventory](https://github.com/Morii-OS/mori-os/blob/main/docs/LICENCES.md).
 
 ## The repositories
 
@@ -96,7 +101,7 @@ path that is not clickable yet.
 
 | Repository | Role |
 |---|---|
-| [mori-screenshot](https://github.com/Morii-OS/mori-screenshot) | Screenshot tool; capture currently lives in mori-core |
+| [mori-screenshot](https://github.com/Morii-OS/mori-screenshot) | Screenshot tool; capture currently lives in mori-compositor |
 | [mori-documentation](https://github.com/Morii-OS/mori-documentation) | Documentation site; source currently lives in mori-os/docs |
 
 ## How a component builds
@@ -106,12 +111,10 @@ No repository carries its own copy of the build recipe. Each one delegates to
 so the toolchain, the dependency order, the test environment and the reporting are the same
 everywhere and change in one place.
 
-That is what the recipe is for, and it is not yet what runs. On the default branch of
-twenty-two component repositories, `build.yml` still calls the upstream organisation's workflow,
-`cutefishos/.github/.github/workflows/build.yml@main`. The pull requests titled *"build
-&lt;repository&gt; with Mori's recipe, not cutefishos/.github's"* replace that call with this
-organisation's recipe; they are the first link of each repository's chain, so nothing above them
-reaches a default branch until they merge.
+That is what now runs. Each component's `build.yml` on its default branch calls this
+organisation's recipe, so a green check on a Mori repository is a statement about Mori's code and
+Mori's sources: the dependencies named in the call are built from this organisation first, and a
+fix to how Mori compiles, tests and reports a component lands once and reaches every repository.
 
 Tests run as an unprivileged user with a private `XDG_RUNTIME_DIR` and a private D-Bus
 session. A component whose tests cannot run is reported as **compiled, not tested** — a
