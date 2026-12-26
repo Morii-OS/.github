@@ -26,7 +26,7 @@ proposal that amounts to "add a toggle" will be asked why a better default is no
 
 ## You are building it
 
-Start with [DEVELOPMENT_SETUP.md](https://github.com/Morii-OS/mori-os/blob/main/DEVELOPMENT_SETUP.md),
+Start with [the build guide](https://github.com/Morii-OS/mori-os/blob/main/docs/building.md),
 then the [packaging tree](https://github.com/Morii-OS/mori-packaging), whose `debian/build.sh`
 resolves dependency order from the control files and can build a single component.
 

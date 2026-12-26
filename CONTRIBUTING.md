@@ -18,17 +18,18 @@ If you propose a setting, say who needs it and why a better default would not so
 problem.
 
 For layout, see the [design rules](https://github.com/Morii-OS/mori-os/blob/main/docs/design-rules.md).
-For where the project is going, read the [vision](https://github.com/Morii-OS/mori-os/blob/main/PROJECT_VISION.md)
-and the [roadmap](https://github.com/Morii-OS/mori-os/blob/main/ROADMAP.md).
+For where the project is going, read the vision and the roadmap in `mori-os` - `PROJECT_VISION.md` and `ROADMAP.md`,
+which reach the default branch with [mori-os pull request #9](https://github.com/Morii-OS/mori-os/pull/9).
 
 This philosophy is inherited from the [Cutefish OS project](https://github.com/cutefishos),
 whose contributors wrote most of the code Mori is built on. Attribution is not a formality
-here — see [UPSTREAM_ATTRIBUTION.md](https://github.com/Morii-OS/mori-os/blob/main/UPSTREAM_ATTRIBUTION.md).
+here — see `UPSTREAM_ATTRIBUTION.md` in [mori-os](https://github.com/Morii-OS/mori-os), which reaches
+the default branch with [pull request #9](https://github.com/Morii-OS/mori-os/pull/9).
 
 ## Before you send anything
 
 Build it. `cmake -S . -B build -G Ninja && cmake --build build` in the component, with its
-dependencies installed; [DEVELOPMENT_SETUP.md](https://github.com/Morii-OS/mori-os/blob/main/DEVELOPMENT_SETUP.md)
+dependencies installed; [docs/building.md](https://github.com/Morii-OS/mori-os/blob/main/docs/building.md)
 covers the packages. If a change touches packaging, run `debian/build.sh <project>` in
 [mori-packaging](https://github.com/Morii-OS/mori-packaging) and install the result in a
 throwaway VM or container.

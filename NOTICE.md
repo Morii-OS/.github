@@ -6,8 +6,9 @@ and original material is written down rather than remembered.
 
 The per-repository record — every migrated component, its upstream, its licence and its commit
 range — is
-[UPSTREAM_ATTRIBUTION.md](https://github.com/Morii-OS/mori-os/blob/main/UPSTREAM_ATTRIBUTION.md)
-in the [mori-os](https://github.com/Morii-OS/mori-os) repository. This file covers only the
+`UPSTREAM_ATTRIBUTION.md` in the [mori-os](https://github.com/Morii-OS/mori-os)
+repository, where it lands with [pull request #9](https://github.com/Morii-OS/mori-os/pull/9); until then the same record is on that
+pull request's head branch. This file covers only the
 organisation repository.
 
 ## Adapted from upstream CI
