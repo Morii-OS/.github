@@ -2,7 +2,8 @@
 
 *Bloom into your world.*
 
-<img src="https://raw.githubusercontent.com/Morii-OS/mori-boot-theme/main/artwork/svg/mori-bloom-lockup.svg" alt="The Mori OS wordmark beside the Mori Bloom symbol, four rounded petals in teal and sage on a cream ground" width="400">
+<img src="https://raw.githubusercontent.com/Morii-OS/mori-toolkit/main/data/brand/mori-bloom-light.svg#gh-light-mode-only" alt="The Mori Bloom: four rounded petals in a two-by-two arrangement, the upper-right and lower-left carrying more ink than the other two" width="180">
+<img src="https://raw.githubusercontent.com/Morii-OS/mori-toolkit/main/data/brand/mori-bloom-dark.svg#gh-dark-mode-only" alt="The Mori Bloom: four rounded petals in a two-by-two arrangement, the upper-right and lower-left carrying more ink than the other two" width="180">
 
 Mori OS is an independent desktop operating system project built on Debian: a personal Linux
 desktop with a Wayland compositor and a Qt-free C++20 toolkit that draws itself. It is currently built from the
@@ -13,9 +14,12 @@ The organisation name is `Morii-OS` because `Mori` and `mori-os` were taken on G
 repository, package and product is **Mori OS**.
 
 **What exists and what does not.** The source is migrated, and the Bloom mark above is Mori's
-own artwork: it lives in [mori-boot-theme](https://github.com/Morii-OS/mori-boot-theme), whose
-[identity specification](https://github.com/Morii-OS/mori-boot-theme/blob/main/docs/IDENTITY.md)
-fixes the symbol, the palette and every surface that carries them. What is not yet true is the
+own artwork. The masters live in [mori-toolkit](https://github.com/Morii-OS/mori-toolkit) at
+`data/brand`, which is what the menu bar, the About page, the login screen and the boot splash
+all draw - one set of eleven files, not a copy per component - and they are measured from the
+reference sheet the developer approved. The rules they follow are in the
+[identity specification](https://github.com/Morii-OS/mori-boot-theme/blob/main/docs/IDENTITY.md),
+which fixes the symbol, the palette and every surface that carries them. What is not yet true is the
 part people usually ask about first: there is nothing to install.
 Every component repository now builds on its default branch with this
 organisation's recipe rather than the upstream organisation's; `mori-computer-use` and
