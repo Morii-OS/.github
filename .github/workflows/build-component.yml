@@ -35,6 +35,10 @@ on:
         description: Debian releases to build on, as a JSON array
         type: string
         default: '["trixie"]'
+      dependency-ref:
+        description: Branch the dependency repositories are cloned from, empty for their default branches
+        type: string
+        default: ''
       timeout-minutes:
         description: Upper bound for one build, so a hung fetch fails rather than occupies a runner
         type: number
@@ -93,10 +97,13 @@ jobs:
       - name: Check out the dependencies
         env:
           DEPENDENCIES: ${{ inputs.dependencies }}
+          DEPENDENCY_REF: ${{ inputs.dependency-ref }}
         run: |
-          for dependency in $DEPENDENCIES; do
-            git clone --quiet --depth 1 "https://github.com/Morii-OS/$dependency.git" "src/$dependency"
-          done
+          options=()
+          if [[ -n "$DEPENDENCY_REF" ]]; then
+            options=(--ref "$DEPENDENCY_REF")
+          fi
+          .mori-ci/ci/clone-dependencies.sh "${options[@]}" src $DEPENDENCIES
 
       # Skia takes most of the toolkit build; its sources and objects are kept
       # until the pinned revision or its build arguments change. A restored cache

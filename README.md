@@ -34,6 +34,12 @@ Keep a container step calling a script by path (`ci/build.sh …`) rather than p
 command into `run:`. An inlined command in a container step is unreadable in a log and cannot
 be tested locally; `ci/build.sh` is runnable from any checkout.
 
+`dependency-ref` exists for release trains: a component whose dependency changes are still on a
+release branch clones them from that branch instead of from the default one, so its pull request
+builds against the code it actually depends on. A dependency without that branch falls back to its
+own default branch, and the revision used is printed in the log. Leave it empty on `main` — the
+default branches are what a released component must build against.
+
 The dependency lists here must point at Morii-OS repositories only. Nothing in this organisation
 may fall back to an upstream organisation's sources or an unpublished download host: a build that
 silently pulls from somewhere else is not a Mori build, and its artifacts must not be presented

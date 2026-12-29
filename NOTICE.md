@@ -19,7 +19,7 @@ and say so in their own headers:
 
 | Here | Upstream | What changed |
 |---|---|---|
-| [.github/workflows/build-component.yml](.github/workflows/build-component.yml) | `.github/workflows/build.yml` | Renamed input `released` description; dependencies cloned from `Morii-OS` instead of `cutefishos`; scripts checked out from `Morii-OS/.github`; a Debian release matrix; per-job test reporting; a build timeout; caches keyed by release |
+| [.github/workflows/build-component.yml](.github/workflows/build-component.yml) | `.github/workflows/build.yml` | Renamed input `released` description; dependencies cloned from `Morii-OS` instead of `cutefishos` through `ci/clone-dependencies.sh`; scripts checked out from `Morii-OS/.github`; a Debian release matrix; per-job test reporting; a build timeout; caches keyed by release |
 | [ci/build.sh](ci/build.sh) | `ci/build.sh` | Test user renamed; the font settings file renamed; the Mori zone; Skia and PDFium fetched from the Mori toolkit and framework paths; a missing dependency now fails with an explicit message instead of a CMake error; CTest asked to write machine-readable results |
 | [ci/install-packages.sh](ci/install-packages.sh) | `ci/install-packages.sh` | Added the Qt 6 development packages, the QML modules the shell and compositor tests load, and `xvfb` |
 | [ci/99-mori.conf](ci/99-mori.conf) | `ci/99-cutefish.conf` | Renamed and given a header. **The rules themselves are unchanged**, because reference images committed to the component repositories were rendered under them; editing a rule silently changes what the text tests assert |
@@ -36,6 +36,9 @@ relicensing.
   `ISSUE_TEMPLATE/`.
 - [ci/report-tests.sh](ci/report-tests.sh), which states in the job summary how many tests ran
   and refuses to let a component that tested nothing read as a component that passed.
+- [ci/clone-dependencies.sh](ci/clone-dependencies.sh), which replaces the clone loop that used to
+  sit inline in the workflow: a release branch is now usable for dependencies, a dependency
+  without that branch falls back to its own default branch, and the revision built is printed.
 - The `Morii-OS` dependency sources in `build-component.yml`.
 
 `CODE_OF_CONDUCT.md` is an original reduction of the
